@@ -1,0 +1,9 @@
+{
+  "name": "waraq",
+  "version": "0.1.0",
+  "description": "A smooth open-source reader for manga, manhwa and novels, with reading-time tracking",
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "engines": { "node": ">=18" }
+}
