@@ -12,14 +12,30 @@ const grid = (list) => h('div', { class: 'grid' }, list.map((t) =>
   h('a', { class: 'card', href: link(t), onclick: () => keep(t) }, cover(t), h('p', { dir: 'auto' }, t.title))));
 const keep = (t) => save('meta', { ...load('meta', {}), [keyOf(t)]: t });
 
+import { selectSaved } from './saved.js';
+
 async function library(view) {
   const saved = load('library', []), meta = load('meta', {});
   const recent = Object.entries(load('progress', {})).sort((x, y) => y[1].at - x[1].at)
     .map(([k]) => meta[k]).filter(Boolean).slice(0, 6);
   view.append(h('h1', {}, 'Library'));
   if (recent.length) view.append(h('h2', {}, 'Continue reading'), grid(recent));
-  view.append(h('h2', {}, 'Saved'), saved.length ? grid(saved.map((k) => meta[k]).filter(Boolean))
-    : h('p', { class: 'muted' }, 'Nothing saved yet. Open Browse to find something.'));
+  view.append(h('h2', {}, 'Saved'));
+  if (saved.length) {
+    const titles = saved.map((k) => meta[k]).filter(Boolean);
+    const results = h('div', {});
+    const refresh = () => {
+      const matches = selectSaved(titles, search.value, order.value);
+      results.replaceChildren(matches.length ? grid(matches) : h('p', { role: 'status' }, 'No matching titles.'));
+    };
+    const search = h('input', { type: 'search', dir: 'auto', placeholder: 'Search saved titles',
+      'aria-label': 'Search saved titles', oninput: refresh });
+    const order = h('select', { 'aria-label': 'Sort saved titles', onchange: refresh },
+      h('option', { value: 'saved' }, 'Saved order'), h('option', { value: 'asc' }, 'Title A–Z'),
+      h('option', { value: 'desc' }, 'Title Z–A'));
+    view.append(h('div', { class: 'row' }, search, order), results);
+    refresh();
+  } else view.append(h('p', { class: 'muted' }, 'Nothing saved yet. Open Browse to find something.'));
 
   const picker = h('input', { type: 'file', accept: '.epub,.cbz', multiple: true, hidden: true, onchange: async (e) => {
     try {
