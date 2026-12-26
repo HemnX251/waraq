@@ -17,11 +17,12 @@ export function toTitle(m) {
 export default {
   id: 'mangadex', name: 'MangaDex (manga and manhwa)',
   async search(query) {
-    const p = new URLSearchParams({ limit: 30 });
+    // Licensed titles often stay listed after their chapters are removed, so ask for readable ones only.
+    const p = new URLSearchParams({ limit: 30, hasAvailableChapters: 'true' });
     p.append('includes[]', 'cover_art');
     p.append('availableTranslatedLanguage[]', lang());
     ['safe', 'suggestive'].forEach((r) => p.append('contentRating[]', r));
-    if (query) p.set('title', query); else p.set('order[followedCount]', 'desc');
+    if (query) p.set('title', query); else p.set('order[latestUploadedChapter]', 'desc');
     return (await get(`${API}/manga?${p}`)).data.map(toTitle);
   },
   async chapters(id) {

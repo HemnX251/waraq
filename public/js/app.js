@@ -95,7 +95,7 @@ async function details(view, sourceId, id) {
   if (resume) actions.prepend(h('a', { class: 'btn primary', href: chapterLink(resume) }, progress ? 'Continue' : 'Start reading'));
   list.replaceChildren(...(chapters.length ? chapters.map((c) =>
     h('a', { href: chapterLink(c), class: progress?.done?.includes(c.id) ? 'read' : '' }, h('span', {}, c.name), h('small', {}, c.note)))
-    : [h('p', {}, 'No readable chapters in this language.')]));
+    : [h('p', {}, 'No chapters available here in this language. Officially licensed titles are often removed from MangaDex.')]));
 }
 
 function stats(view) {
