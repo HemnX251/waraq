@@ -5,6 +5,14 @@ An application for reading manga, manhwa and novels from other sources inside th
 A smooth, open-source reader for manga, manhwa, novels, web novels and light novels.
 It runs in the browser, installs on your phone like an app, and counts the time you spend reading.
 
+**[Download the latest APK](https://github.com/HemnX251/waraq/releases/latest)** (available after the first release) · [Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md)
+
+<div dir="rtl">
+
+**ورق** قارئ مفتوح المصدر للمانجا والمانهوا والروايات، يحسب الوقت الذي تقضيه في القراءة، دون حساب ودون تتبع. المساهمات مرحب بها، ويمكنك فتح مشكلة أو اقتراح بالعربية.
+
+</div>
+
 ## Features
 - **Manga and manhwa:** webtoon scroll, right-to-left and left-to-right paged modes
 - **Novels:** font size, dark / sepia / light themes, Arabic (right-to-left) text
