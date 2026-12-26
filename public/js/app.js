@@ -96,6 +96,8 @@ async function details(view, sourceId, id) {
     : [h('p', {}, 'No readable chapters in this language.')]));
 }
 
+import { dailyGoal } from './goal.js';
+
 function stats(view) {
   const s = getStats();
   const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - i); return d; });
@@ -105,6 +107,7 @@ function stats(view) {
   view.append(h('h1', {}, 'Reading time'),
     h('div', { class: 'stats' }, [['Today', s.days[dayKey()] || 0], ['Last 7 days', week], ['All time', s.total]].map(([n, v]) =>
       h('div', { class: 'stat' }, h('small', {}, n), h('b', {}, format(v))))),
+    dailyGoal(s.days[dayKey()] || 0),
     h('h2', {}, 'By title'),
     titles.length ? h('div', { class: 'list' }, titles.map(([k, v]) =>
       h('a', { href: meta[k] ? link(meta[k]) : '#/stats' }, h('span', { dir: 'auto' }, v.title), h('small', {}, format(v.ms)))))
