@@ -1,7 +1,7 @@
 // Network first, cache as fallback: the app shell and imported books keep working offline.
-const CACHE = 'waraq-v1';
+const CACHE = 'waraq-v2';
 const SHELL = ['/', '/styles.css', '/icon.svg', '/manifest.webmanifest',
-  ...['app', 'reader', 'store', 'time', 'tracker', 'zip', 'dom'].map((n) => `/js/${n}.js`),
+  ...['app', 'reader', 'store', 'time', 'tracker', 'zip', 'dom', 'opds', 'catalogs'].map((n) => `/js/${n}.js`),
   ...['index', 'http', 'mangadex', 'gutenberg', 'local', 'text'].map((n) => `/js/sources/${n}.js`)];
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))));

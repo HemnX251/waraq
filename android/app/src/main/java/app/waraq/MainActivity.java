@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -18,6 +19,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import org.json.JSONArray;
+import org.json.JSONObject;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -27,6 +30,26 @@ public class MainActivity extends Activity {
     private static final int PICK_FILES = 1;
     private WebView web;
     private ValueCallback<Uri[]> picker;
+    private final Catalogs catalogs = new Catalogs();
+
+    /** Called by the app's own page, the only one this WebView can load. */
+    private class Bridge {
+        @JavascriptInterface
+        public void setCatalogs(String json) {
+            try {
+                JSONArray list = new JSONArray(json);
+                Map<String, String> next = new HashMap<>();
+                for (int i = 0; i < list.length(); i++) {
+                    JSONObject c = list.getJSONObject(i);
+                    String origin = Catalogs.origin(c.optString("url"));
+                    if (origin != null) next.put(origin, c.optString("auth"));
+                }
+                catalogs.replace(next);
+            } catch (Exception ignored) {
+                // A bad list leaves the previous one in place.
+            }
+        }
+    }
 
     @Override
     protected void onCreate(Bundle state) {
@@ -48,6 +71,8 @@ public class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
+
+        web.addJavascriptInterface(new Bridge(), "WaraqNative");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -102,12 +127,14 @@ public class MainActivity extends Activity {
         try {
             // Redirects are followed by hand so every hop is checked against the allowlist.
             for (int hop = 0; hop < 5; hop++) {
-                if (target == null || !Hosts.isAllowed(target)) return error(403, "Host not allowed");
+                String auth = catalogs.auth(target);
+                if (target == null || (auth == null && !Hosts.isAllowed(target))) return error(403, "Host not allowed");
                 HttpURLConnection c = (HttpURLConnection) new URL(target).openConnection();
                 c.setInstanceFollowRedirects(false);
                 c.setConnectTimeout(20000);
                 c.setReadTimeout(30000);
                 c.setRequestProperty("User-Agent", "Waraq/0.1");
+                if (auth != null && !auth.isEmpty()) c.setRequestProperty("Authorization", auth);
                 int status = c.getResponseCode();
                 String next = c.getHeaderField("Location");
                 if (status >= 300 && status < 400 && next != null) {

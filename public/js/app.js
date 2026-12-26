@@ -4,6 +4,7 @@ import { sources } from './sources/index.js';
 import { getStats } from './tracker.js';
 import { format, dayKey } from './time.js';
 import { reader } from './reader.js';
+import { catalogs, register } from './catalogs.js';
 
 const link = (t) => `#/title/${t.source}/${encodeURIComponent(t.id)}`;
 const keyOf = (t) => `${t.source}:${t.id}`;
@@ -55,6 +56,7 @@ function browse(view) {
     }
   }
   view.append(h('h1', {}, 'Browse'),
+    h('p', { class: 'row' }, h('a', { class: 'btn', href: '#/catalogs' }, '🔗 Paste a link (OPDS catalogs)')),
     h('form', { class: 'row', onsubmit: (e) => { e.preventDefault(); run(); } }, select, language, input, h('button', { class: 'primary' }, 'Search')),
     results);
   run();
@@ -111,7 +113,7 @@ function stats(view) {
       : h('p', { class: 'muted' }, 'Start reading and your time appears here.'));
 }
 
-const pages = { library, browse, stats, title: details, read: reader };
+const pages = { library, browse, stats, title: details, read: reader, catalogs };
 let cleanup = () => {}, turn = 0;
 
 async function render() {
@@ -134,6 +136,6 @@ async function render() {
 }
 
 addEventListener('hashchange', render);
-render();
+register().catch(() => {}).finally(render);
 // The Android app already has every file on the device, so it needs no service worker.
 if ('serviceWorker' in navigator && location.hostname !== 'appassets.androidplatform.net') navigator.serviceWorker.register('/sw.js');

@@ -44,6 +44,7 @@ Keep the key private and backed up; never commit it.
 |---|---|
 | [MangaDex](https://mangadex.org) | Manga and manhwa, many languages. Community translations; groups are credited per chapter |
 | [Project Gutenberg](https://www.gutenberg.org) via [Gutendex](https://gutendex.com) | Public-domain novels (rights vary by country) |
+| Your OPDS catalogs | Paste a link in Browse, e.g. your own Komga or Kavita server (EPUB / CBZ; sign-in is saved on your device) |
 | My files | Your EPUB / CBZ: light novels, web novels, comics |
 
 Follow each service's terms. This project does not include scrapers for unlicensed sites.

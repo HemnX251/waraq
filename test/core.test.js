@@ -3,6 +3,16 @@ import assert from 'node:assert/strict';
 import { countable, addTime, format, IDLE_MS } from '../public/js/time.js';
 import { splitText } from '../public/js/sources/text.js';
 import { isAllowed } from '../server.js';
+import { setCatalogs, catalogAuth } from '../catalogs.js';
+
+test('only added catalog origins are reachable', () => {
+  setCatalogs([{ url: 'http://192.168.1.5:25600/opds/v1.2/catalog', auth: 'Basic x' }]);
+  assert.equal(catalogAuth('http://192.168.1.5:25600/book/1'), 'Basic x');
+  assert.equal(catalogAuth('http://192.168.1.5:80/'), undefined);
+  assert.equal(catalogAuth('https://example.com/'), undefined);
+  setCatalogs([]);
+  assert.equal(catalogAuth('http://192.168.1.5:25600/'), undefined);
+});
 
 test('time counts only while visible and active', () => {
   const base = { now: 10000, last: 9000, activity: 9500, visible: true };
