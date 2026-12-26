@@ -39,7 +39,9 @@ function browse(view) {
   const select = h('select', { 'aria-label': 'Source', onchange: () => { save('source', select.value); run(); } },
     ['mangadex', 'gutenberg'].map((id) => h('option', { value: id, selected: id === chosen }, sources[id].name)));
   const language = h('select', { 'aria-label': 'Language', onchange: () => { save('lang', language.value); run(); } },
-    [['en', 'English'], ['ar', 'العربية'], ['es', 'Español'], ['fr', 'Français']].map(([v, n]) =>
+    [['en', 'English'], ['ar', 'العربية'], ['es', 'Español'], ['fr', 'Français'],
+      ['de', 'Deutsch'], ['it', 'Italiano'], ['pt-br', 'Português (Brasil)'], ['id', 'Bahasa Indonesia'],
+      ['ja', '日本語'], ['ko', '한국어'], ['ru', 'Русский'], ['tr', 'Türkçe'], ['vi', 'Tiếng Việt']].map(([v, n]) =>
       h('option', { value: v, selected: v === load('lang', 'en') }, n)));
   const input = h('input', { type: 'search', placeholder: 'Search titles', dir: 'auto' });
   let latest = 0;
