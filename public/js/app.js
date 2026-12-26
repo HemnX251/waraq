@@ -3,6 +3,7 @@ import { load, save, files } from './store.js';
 import { sources } from './sources/index.js';
 import { getStats } from './tracker.js';
 import { format, dayKey } from './time.js';
+import { backupControls } from './backup.js';
 import { reader } from './reader.js';
 
 const link = (t) => `#/title/${t.source}/${encodeURIComponent(t.id)}`;
@@ -30,7 +31,7 @@ async function library(view) {
   const mine = await sources.local.search();
   view.append(h('h2', {}, 'My files'),
     h('div', { class: 'row' }, h('button', { onclick: () => picker.click() }, 'Import EPUB / CBZ'), picker),
-    grid(mine));
+    grid(mine), backupControls(render));
 }
 
 function browse(view) {
